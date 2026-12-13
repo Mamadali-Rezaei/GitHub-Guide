@@ -50,6 +50,31 @@ async function fillValidRegistration() {
 }
 
 describe('authentication pages', () => {
+  it('renders a library-management home instead of Git/GitHub guide content', () => {
+    renderAt('/')
+
+    expect(screen.getByRole('heading', { name: /کتابخانهٔ دیجیتال/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'ورود' })).toBeTruthy()
+    expect(screen.queryByText(/GitHub|راهنمای Git/i)).toBeNull()
+  })
+
+  it('offers selectable countries with their dialing codes', async () => {
+    renderAt('/register')
+    const user = userEvent.setup()
+    const selector = screen.getByLabelText('کشور و پیش‌شماره') as HTMLSelectElement
+
+    expect(selector.tagName).toBe('SELECT')
+    expect(selector.options.length).toBeGreaterThan(200)
+    expect([...selector.options].some((option) => option.value === 'IR' && option.textContent?.includes('+98'))).toBe(true)
+    expect(selector.querySelector('option[value="AC"]')).toBeNull()
+    expect(selector.querySelector('option[value="TA"]')).toBeNull()
+    expect(selector.querySelector('option[value="XK"]')?.textContent).toContain('+383')
+
+    await user.selectOptions(selector, 'US')
+    expect(selector.value).toBe('US')
+    expect(selector.selectedOptions[0].textContent).toContain('+1')
+  })
+
   beforeEach(() => {
     sessionStorage.clear()
     vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.test')
@@ -101,6 +126,8 @@ describe('authentication pages', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderAt('/register')
     const user = await fillValidRegistration()
+    await user.selectOptions(screen.getByLabelText('کشور و پیش‌شماره'), 'US')
+    await user.type(screen.getByLabelText('شماره تلفن (اختیاری)'), '2025550198')
     await user.click(screen.getByRole('button', { name: 'ثبت‌نام' }))
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce())
@@ -110,6 +137,8 @@ describe('authentication pages', () => {
       first_name: 'Sara',
       username: 'sara_a',
       email: 'sara@example.com',
+      phone_country: 'US',
+      phone_number: '2025550198',
     })
     expect(await screen.findByText('ثبت‌نام انجام شد. اکنون وارد شوید.')).toBeTruthy()
   })

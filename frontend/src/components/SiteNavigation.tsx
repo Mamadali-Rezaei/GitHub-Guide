@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { ArrowLeft, BookOpen, LogIn, LogOut, UserRound } from 'lucide-react'
 import { useAuth } from './useAuth'
 
 export function SiteNavigation() {
@@ -24,21 +25,26 @@ export function SiteNavigation() {
   return (
     <header className="site-header">
       <Link className="site-header__brand" to="/">
-        راهنمای Git و GitHub
+        <span className="site-header__brand-mark"><BookOpen size={22} aria-hidden="true" /></span>
+        <span className="site-header__brand-copy">
+          <strong>کتابخانهٔ دیجیتال</strong>
+          <small>سامان‌دهی دانش و منابع</small>
+        </span>
       </Link>
       <nav className="site-header__nav" aria-label="ناوبری اصلی">
-        <Link to="/">صفحهٔ اصلی</Link>
+        <Link className="site-header__home-link" to="/">خانه</Link>
+        <a className="site-header__features-link" href="/#features">امکانات سامانه</a>
         {session ? (
           <div className="site-header__account">
-            <span className="site-header__name">{fullName}</span>
+            <span className="site-header__name"><UserRound size={17} aria-hidden="true" />{fullName}</span>
             <button type="button" onClick={handleLogout} disabled={isLoggingOut}>
-              {isLoggingOut ? 'در حال خروج...' : 'خروج'}
+              <LogOut size={16} aria-hidden="true" />{isLoggingOut ? 'در حال خروج...' : 'خروج'}
             </button>
           </div>
         ) : (
           <>
-            <NavLink to="/login">ورود</NavLink>
-            <NavLink to="/register">ثبت‌نام</NavLink>
+            <NavLink className="site-header__login-link" to="/login"><LogIn size={16} aria-hidden="true" />ورود</NavLink>
+            <NavLink className="site-header__register-link" to="/register">ثبت‌نام <ArrowLeft size={16} aria-hidden="true" /></NavLink>
           </>
         )}
       </nav>

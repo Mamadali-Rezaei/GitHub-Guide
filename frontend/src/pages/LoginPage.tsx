@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { ArrowLeft, UserRound } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AuthCard } from '../components/AuthCard'
 import { PasswordField } from '../components/PasswordField'
@@ -49,16 +50,19 @@ export function LoginPage() {
         {formError && <p className="form-error" role="alert">{formError}</p>}
         <div className="form-field">
           <label htmlFor="identifier">نام کاربری یا ایمیل</label>
-          <input
-            id="identifier"
-            name="identifier"
-            type="text"
-            value={values.identifier}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => update('identifier', event.target.value)}
-            autoComplete="username"
-            aria-invalid={Boolean(errors.identifier)}
-            aria-describedby={errors.identifier ? 'identifier-error' : undefined}
-          />
+          <div className="input-with-icon">
+            <UserRound size={17} aria-hidden="true" />
+            <input
+              id="identifier"
+              name="identifier"
+              type="text"
+              value={values.identifier}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => update('identifier', event.target.value)}
+              autoComplete="username"
+              aria-invalid={Boolean(errors.identifier)}
+              aria-describedby={errors.identifier ? 'identifier-error' : undefined}
+            />
+          </div>
           {errors.identifier && <p className="field-error" id="identifier-error">{errors.identifier}</p>}
         </div>
         <PasswordField
@@ -72,7 +76,7 @@ export function LoginPage() {
           onToggle={() => setPasswordVisible((visible) => !visible)}
         />
         <button className="primary-button" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'در حال ارسال اطلاعات...' : 'ورود'}
+          {isSubmitting ? 'در حال ارسال اطلاعات...' : <>ورود <ArrowLeft size={17} aria-hidden="true" /></>}
         </button>
       </form>
       <p className="auth-card__footer">

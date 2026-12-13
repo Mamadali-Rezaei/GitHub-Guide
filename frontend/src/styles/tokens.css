@@ -11,6 +11,11 @@
   --color-button-hover: #115E59;
   --color-page-background: #F8FAFC;
   --color-card-background: #FFFFFF;
+  --color-glass: rgb(255 255 255 / 78%);
+  --color-glass-border: rgb(255 255 255 / 82%);
+  --color-accent: #D6A75A;
+  --color-accent-soft: #F4EBDD;
+  --color-surface-soft: #EDF4F2;
   --color-error-border: #DC2626;
   --color-error-text: #DC2626;
   --color-error-background: #FEF2F2;
@@ -20,9 +25,10 @@
   --color-access-subscription: #D97706;
   --color-access-confidential: #DC2626;
 
-  --color-text: #0F172A;
-  --color-text-muted: #475569;
-  --color-border: #CBD5E1;
-  --radius-card: 0.75rem;
-  --shadow-card: 0 1px 3px rgb(15 23 42 / 8%);
+  --color-text: #18313A;
+  --color-text-muted: #5E737A;
+  --color-border: #D5E2E2;
+  --radius-card: 1.5rem;
+  --shadow-card: 0 24px 70px rgb(25 58 64 / 12%);
+  --shadow-floating: 0 14px 38px rgb(22 78 99 / 14%);
 }

@@ -1,6 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { AtSign, Mail, UserPlus, UserRound } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AuthCard } from '../components/AuthCard'
+import { CountryPhoneField } from '../components/CountryPhoneField'
 import { PasswordField } from '../components/PasswordField'
 import { useAuth } from '../components/useAuth'
 import { authErrorMessage, fieldErrorsFromApi } from '../services/auth-errors'
@@ -16,7 +18,7 @@ const emptyValues: RegistrationInput = {
   last_name: '',
   username: '',
   email: '',
-  phone_country: '',
+  phone_country: 'IR',
   phone_number: '',
   password: '',
   password_confirm: '',
@@ -41,26 +43,30 @@ export function RegisterPage() {
   }
 
   function textField(
-    field: 'first_name' | 'last_name' | 'username' | 'email' | 'phone_country' | 'phone_number',
+    field: 'first_name' | 'last_name' | 'username' | 'email',
     label: string,
     autoComplete: string,
     type = 'text',
     hint?: string,
   ) {
     const errorId = `${field}-error`
+    const FieldIcon = field === 'email' ? Mail : field === 'username' ? AtSign : UserRound
     return (
       <div className="form-field">
         <label htmlFor={field}>{label}</label>
-        <input
-          id={field}
-          name={field}
-          type={type}
-          value={values[field]}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => update(field, event.target.value)}
-          autoComplete={autoComplete}
-          aria-invalid={Boolean(errors[field])}
-          aria-describedby={errors[field] ? errorId : undefined}
-        />
+        <div className="input-with-icon">
+          <FieldIcon size={17} aria-hidden="true" />
+          <input
+            id={field}
+            name={field}
+            type={type}
+            value={values[field]}
+            onChange={(event: ChangeEvent<HTMLInputElement>) => update(field, event.target.value)}
+            autoComplete={autoComplete}
+            aria-invalid={Boolean(errors[field])}
+            aria-describedby={errors[field] ? errorId : undefined}
+          />
+        </div>
         {hint && <p className="field-hint">{hint}</p>}
         {errors[field] && <p className="field-error" id={errorId}>{errors[field]}</p>}
       </div>
@@ -103,10 +109,14 @@ export function RegisterPage() {
         {textField('last_name', 'نام خانوادگی', 'family-name')}
         {textField('username', 'نام کاربری', 'username')}
         {textField('email', 'ایمیل', 'email', 'email')}
-        <div className="phone-fields">
-          {textField('phone_country', 'کد کشور', 'tel-country-code', 'text', 'برای نمونه: IR')}
-          {textField('phone_number', 'شماره تلفن (اختیاری)', 'tel-national', 'tel')}
-        </div>
+        <CountryPhoneField
+          country={values.phone_country}
+          number={values.phone_number}
+          countryError={errors.phone_country}
+          numberError={errors.phone_number}
+          onCountryChange={(value) => update('phone_country', value)}
+          onNumberChange={(value) => update('phone_number', value)}
+        />
         <PasswordField
           id="password"
           label="رمز عبور"
@@ -128,7 +138,7 @@ export function RegisterPage() {
           onToggle={() => setConfirmationVisible((visible) => !visible)}
         />
         <button className="primary-button" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'در حال ارسال اطلاعات...' : 'ثبت‌نام'}
+          {isSubmitting ? 'در حال ارسال اطلاعات...' : <>ثبت‌نام <UserPlus size={17} aria-hidden="true" /></>}
         </button>
       </form>
       <p className="auth-card__footer">

@@ -1,6 +1,6 @@
-# GitHub Guide Frontend
+# Digital Library Frontend
 
-A standalone React single-page application with a Persian RTL authentication flow. It contains no book catalog or business data; the home route remains a foundation page for this documentation repository.
+A standalone React SPA for a Persian RTL library-management experience. The landing page and authentication screens use the library domain and visual identity. The current frontend does not yet include connected catalog or administration screens, and it does not fabricate book or member records.
 
 ## Technology stack
 
@@ -9,6 +9,9 @@ A standalone React single-page application with a Persian RTL authentication flo
 - Vite 8
 - pnpm 12.15.0
 - Vazirmatn from Google Fonts
+- `i18n-iso-countries` for country-code metadata
+- `libphonenumber-js` for country and calling-code options
+- Lucide React for interface icons
 
 Use Node.js 22.12 or newer and pnpm 12.15.0.
 
@@ -78,7 +81,7 @@ The service layer uses these endpoints:
 
 Client validation improves form feedback but does not replace backend validation. The role and user profile come from the backend response; the registration form cannot choose a role. Passwords and tokens are never written to localStorage. Because the documented API returns JSON tokens rather than setting HttpOnly cookies, the SPA stores the token pair and user summary in `sessionStorage` so a page reload in the same tab restores the signed-in navigation. This is JavaScript-accessible storage and is not safe from XSS; the backend should use HttpOnly cookies if its contract is changed to support them. JWT access tokens are refreshed shortly before their `exp` time when available, and protected requests also refresh once after a 401. Concurrent refresh attempts share one request. A failed/blacklisted refresh clears the local session.
 
-The API guide includes `phone_country: "IR"` in its sample but does not define the supported-country list. The UI accepts a two-letter country code and a phone number containing 7–15 digits (after converting Persian/Arabic numerals); it does not invent a country allowlist, and the backend remains the validation authority.
+The phone selector lists countries supported by the phone metadata with their matching calling codes; its selected two-letter country code is sent as `phone_country`, alongside `phone_number` when a number is supplied. The country selector is presentation and input assistance only: backend validation remains authoritative. Phone numbers accept 7–15 digits after converting Persian/Arabic numerals.
 
 ## Authentication checks
 
@@ -88,7 +91,7 @@ Run automated service and UI tests with:
 pnpm test
 ```
 
-The automated tests cover registration/login validation and API payloads, duplicate email/username errors, username and email identifiers, session restoration/clearing, refresh rotation and invalidation, logout headers/body and navbar changes, and registration loading plus Persian API error feedback. They use mocked HTTP responses. The GitHub-Guide repository does not contain the authentication backend, so live registration, account throttling, refresh-token blacklisting, and actual server-side logout invalidation have not been verified here.
+The automated tests cover registration/login validation and API payloads, country/calling-code selection, duplicate email/username errors, username and email identifiers, session restoration/clearing, refresh rotation and invalidation, logout headers/body and navigation changes, and Persian API feedback. They use mocked HTTP responses. The repository does not contain the authentication backend, so live registration, account throttling, refresh-token blacklisting, and actual server-side logout invalidation have not been verified here.
 
 ## Persian RTL and Vazirmatn
 
