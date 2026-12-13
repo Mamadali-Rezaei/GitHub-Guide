@@ -1,6 +1,6 @@
 # GitHub Guide Frontend
 
-A standalone React single-page application that provides the frontend foundation for this repository. It intentionally contains no authentication flow, Git lessons, mock API, or other product features.
+A standalone React single-page application with a Persian RTL authentication flow. It contains no book catalog or business data; the home route remains a foundation page for this documentation repository.
 
 ## Technology stack
 
@@ -16,15 +16,17 @@ Use Node.js 22.12 or newer and pnpm 12.15.0.
 
 ```text
 frontend/
+├── .env.example             Local backend API origin template
 ├── public/                 Static files served as-is
 ├── src/
 │   ├── assets/             Images, icons, and other imported assets
-│   ├── components/         Reusable UI components
-│   ├── pages/              Page-level components
-│   ├── services/           API/service integrations when introduced
+│   ├── components/         Auth provider, shared navigation, and form UI
+│   ├── pages/              Home, login, and registration routes
+│   ├── services/           Validation, API calls, errors, and session storage
 │   ├── styles/             Global CSS and design tokens
-│   ├── App.tsx             Application composition
-│   └── main.tsx            React entry point
+│   ├── App.tsx             Route composition
+│   └── main.tsx            React entry point and providers
+├── tests/                  Service and authentication page tests
 ├── index.html              Persian RTL document shell
 ├── package.json
 └── pnpm-lock.yaml
@@ -56,6 +58,37 @@ pnpm preview
 ```
 
 The production bundle is written to `dist/`.
+
+## Authentication flow
+
+The client provides `/register` and `/login` routes and a shared navigation bar. Set the API origin before starting the app:
+
+```sh
+cp .env.example .env
+```
+
+Edit `VITE_API_BASE_URL` only when the backend runs at a different origin. The default comes from the attached API contract (`http://127.0.0.1:8000`); the frontend code does not embed an environment-specific address.
+
+The service layer uses these endpoints:
+
+- `POST /api/auth/register/` with `first_name`, `last_name`, `username`, `email`, `password`, and `password_confirm`; optional phone fields are sent as `phone_country` plus `phone_number` when a phone is supplied.
+- `POST /api/auth/login/` with `identifier` (username or email) and `password`.
+- `POST /api/auth/token/refresh/` with the current `refresh` token; both rotated tokens are stored when returned.
+- `POST /api/auth/logout/` with `Authorization: Bearer <access>` and `{"refresh":"<refresh>"}`.
+
+Client validation improves form feedback but does not replace backend validation. The role and user profile come from the backend response; the registration form cannot choose a role. Passwords and tokens are never written to localStorage. Because the documented API returns JSON tokens rather than setting HttpOnly cookies, the SPA stores the token pair and user summary in `sessionStorage` so a page reload in the same tab restores the signed-in navigation. This is JavaScript-accessible storage and is not safe from XSS; the backend should use HttpOnly cookies if its contract is changed to support them. JWT access tokens are refreshed shortly before their `exp` time when available, and protected requests also refresh once after a 401. Concurrent refresh attempts share one request. A failed/blacklisted refresh clears the local session.
+
+The API guide includes `phone_country: "IR"` in its sample but does not define the supported-country list. The UI accepts a two-letter country code and a phone number containing 7–15 digits (after converting Persian/Arabic numerals); it does not invent a country allowlist, and the backend remains the validation authority.
+
+## Authentication checks
+
+Run automated service and UI tests with:
+
+```sh
+pnpm test
+```
+
+The automated tests cover registration/login validation and API payloads, duplicate email/username errors, username and email identifiers, session restoration/clearing, refresh rotation and invalidation, logout headers/body and navbar changes, and registration loading plus Persian API error feedback. They use mocked HTTP responses. The GitHub-Guide repository does not contain the authentication backend, so live registration, account throttling, refresh-token blacklisting, and actual server-side logout invalidation have not been verified here.
 
 ## Persian RTL and Vazirmatn
 

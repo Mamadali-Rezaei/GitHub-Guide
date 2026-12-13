@@ -38,7 +38,7 @@ a {
 
 .app-shell {
   display: grid;
-  min-height: 100vh;
+  min-height: calc(100vh - 4.5rem);
   padding: clamp(1rem, 5vw, 4rem);
   place-items: center;
 }
@@ -70,4 +70,249 @@ a {
   max-width: 60ch;
   margin-block: 1rem 0;
   color: var(--color-text-muted);
+}
+
+.site-header {
+  position: relative;
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: clamp(1rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-card-background);
+}
+
+.site-header__brand {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header__nav,
+.site-header__account {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.site-header__nav a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header__nav a[aria-current='page'] {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.site-header__name {
+  color: var(--color-text-muted);
+}
+
+.site-header__account button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-card-background);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.site-header__message {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 1rem;
+  z-index: 1;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-error-border);
+  border-radius: 0.5rem;
+  background: var(--color-error-background);
+  color: var(--color-error-text);
+}
+
+.auth-card {
+  width: min(100%, 34rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card-background);
+  box-shadow: var(--shadow-card);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-end: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.auth-tabs a {
+  padding: 0.65rem 0.5rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  text-decoration: none;
+}
+
+.auth-tabs a[aria-current='page'] {
+  border-bottom: 3px solid var(--color-button-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.auth-card__header {
+  margin-block-end: 1.5rem;
+}
+
+.auth-card__header h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.35;
+}
+
+.auth-card__header p,
+.auth-card__footer {
+  margin-block-start: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.auth-card__footer {
+  margin-block-end: 0;
+  text-align: center;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-card-background);
+  color: var(--color-text);
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: var(--color-error-border);
+}
+
+.password-field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.password-field input {
+  flex: 1;
+  min-width: 0;
+}
+
+.password-field__toggle {
+  min-width: 4.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-card-background);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.phone-fields {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.7fr) minmax(0, 1.3fr);
+  gap: 0.75rem;
+}
+
+.field-hint {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.field-error,
+.form-error {
+  margin: 0;
+  color: var(--color-error-text);
+  font-size: 0.875rem;
+}
+
+.form-error {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-error-border);
+  border-radius: 0.5rem;
+  background: var(--color-error-background);
+}
+
+.form-notice {
+  margin-block-end: 1rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-access-public);
+  border-radius: 0.5rem;
+  background: #F0FDF4;
+  color: #166534;
+}
+
+.primary-button {
+  min-height: 2.9rem;
+  margin-block-start: 0.35rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-button-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--color-button-hover);
+}
+
+.primary-button:disabled,
+.site-header__account button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 38rem) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: 0.75rem;
+  }
+
+  .site-header__nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .site-header__account {
+    gap: 0.6rem;
+  }
+
+  .app-shell {
+    min-height: calc(100vh - 7rem);
+    padding: 1rem;
+  }
+
+  .phone-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
